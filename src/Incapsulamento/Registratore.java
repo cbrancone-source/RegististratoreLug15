@@ -3,126 +3,157 @@ package Incapsulamento;
 import java.util.Scanner;
 
 public class Registratore {
-	private int canale;
-	private int giorno;
-	private int mese;
-	private int anno;
-	private int ora;
-	private int minuti;
-	private int secondi;
-	private int durata;
-	
-	Scanner inputNumeri = new Scanner(System.in);
-	Scanner inputTesti = new Scanner(System.in);
-	
-	public void setCanale(int canale) {
-		boolean ancora = true;
-		
-		do {
-			if(canale > 0 && canale < 1000) {
-				this.canale = canale;
-				ancora = false;
-			}else {
-				System.out.println("--- Canale inserito non valido----");
-				canale = inputNumeri.nextInt();
-			}
-		}while(ancora);
-	}
-	public int getCanale() {
-		return canale;
-	}
-	private int setGiorniNelMese(int mese) {
-	    switch (mese) {
-	        case 4: case 6: case 9: case 11:
-	            return 30;
-	        case 2:
-	            return 28;
-	        default:
-	            return 31;
-	    }
-	}
-	public int getGiorniNelMese() {
-		return mese;
-	}
-	public void setDataInizio(int giorno, int mese, int anno) {
-	    boolean ancora = true;
-	    
-	    do {
-	     
-	        if (anno >= 2026 && (mese >= 1 && mese <= 12) && (giorno >= 1 && giorno <= setGiorniNelMese(mese))) {
-	            this.anno = anno;
-	            this.mese = mese;
-	            this.giorno = giorno;
-	            ancora = false; 
-	        } else {
-	            System.out.println("--- Data inserita non valida o inesistente! Riprova ---");
-	            System.out.print("Reinserisci il giorno: ");
-	            giorno = inputNumeri.nextInt();
-	            System.out.print("Reinserisci il mese: ");
-	            mese = inputNumeri.nextInt();
-	            System.out.print("Reinserisci l'anno: ");
-	            anno = inputNumeri.nextInt();
-	        }
-	    } while(ancora);
-	}
-	
-	public int getGiorno() {
-	    return giorno;
-	}
-	public int getAnno() {
-	    return anno;
-	}
-	public void setOrarioInizio(int ora, int minuti, int secondi) {
-	    boolean ancora = true;
-	    
-	    do {
-	       
-	        if ((ora >= 0 && ora <= 23) && (minuti >= 0 && minuti <= 59) && (secondi >= 0 && secondi <= 59)) {
-	            this.ora = ora;
-	            this.minuti = minuti;
-	            this.secondi = secondi;
-	            ancora = false;
-	        } else {
-	            System.out.println("--- Orario inserito non valido riprova ---");
-	            System.out.print("Reinserisci l'ora tra 0 e le 23: ");
-	            ora = inputNumeri.nextInt();
-	            System.out.print("Reinserisci i minuti tra i 0 ei 59: ");
-	            minuti = inputNumeri.nextInt();
-	            System.out.print("Reinserisci i secondi tra 0 ei 59: ");
-	            secondi = inputNumeri.nextInt();
-	        }
-	    } while(ancora);
-	}
+    private int canale;
+    private int giorno;
+    private int mese;
+    private int anno;
+    private int ora;
+    private int minuti;
+    private int durata;
+    
+   
+    private Scanner inputNumeri = new Scanner(System.in);
+    
+    public void setCanale(int canale) {
+        boolean ancora = true;
+        do {
+            if(canale > 0 && canale < 1000) {
+                this.canale = canale;
+                ancora = false;
+            } else {
+                System.out.println("--- Canale inserito non valido (deve essere tra 1 e 999) ----");
+                System.out.print("Reinserisci il canale: ");
+                canale = inputNumeri.nextInt();
+            }
+        } while(ancora);
+    }
+
+    public int getCanale() {
+        return canale;
+    }
+
+   
+    private int calcolaGiorniNelMese(int mese, int anno) {
+        switch (mese) {
+            case 4: case 6: case 9: case 11:
+                return 30;
+            case 2:
+                return 28;
+            default:
+                return 31;
+        }
+    }
+    
+    public void setAnno(int anno) {
+        boolean ancora = true;
+        do {
+            if (anno >= 2026) {
+                this.anno = anno;
+                ancora = false;
+            } else {
+                System.out.println("Anno inserito non valido o passato rienserire:");
+                anno = inputNumeri.nextInt();
+            }
+        } while(ancora);
+    }
+
+    public int getAnno() {
+        return anno;
+    }
+
+    public void setMese(int mese) {
+        boolean ancora = true;
+        do {
+            if (mese >= 1 && mese <= 12) {
+                this.mese = mese;
+                ancora = false; 
+            } else {
+                System.out.println("Mese inserito non valido reinserirlo: ");
+                mese = inputNumeri.nextInt();
+            }
+        } while(ancora); 
+    }
+        
+    public int getMese() {
+        return mese;
+    }
+
+    public void setGiorno(int giorno) {
+        boolean ancora = true;
+        do {
+           
+            int giorniMassimi = calcolaGiorniNelMese(this.mese, this.anno);
+            if(giorno >= 1 && giorno <= giorniMassimi) {
+                this.giorno = giorno;
+                ancora = false; 
+            } else {
+                System.out.println("Giorno non valido per il mese/anno selezionati");
+                System.out.print("Reinserisci il giorno questo me ha: " + giorniMassimi+" giorni" );
+                giorno = inputNumeri.nextInt();
+            }
+        } while(ancora);
+    }
+
+    public int getGiorno() {
+        return giorno;
+    }
+    
+
+    public void  setOra(int ora) {
+    	boolean ancora = true;
+    	do {
+    		if(ora >= 0 && ora <= 23) {
+    			this.ora = ora;
+    			ancora = false; 
+    		}else {
+    			System.out.print("Ora inserita non valida reinserila: ");
+                ora = inputNumeri.nextInt();
+    			
+    		}
+    	}while(ancora);
+    }
+
+    public int getOra() {
+        return ora;
+    }
+    
+    public void setMinuti(int minuti) {
+    	boolean ancora= true;
+    	do {
+    		if(minuti >= 0 && minuti <= 59) {
+    			this.minuti = minuti;
+    			ancora = false; 
+    			
+    			
+    		}else {
+    			System.out.print("Minuti inseriti non validi reinserirli: ");
+                minuti = inputNumeri.nextInt();
+    		}
+    	}while(ancora);
+    }
+    public int getMinuti() {
+        return minuti;
+    }
 
 
-	public int getOra() {
-		return ora;
-	}
-	
-	public int getMinuti() {
-		return minuti;
-	}
-	
-	public int getSecondi() {
-		return secondi;
-	}
-	
+    public void setDurata(int durata) {
+        boolean ancora = true;
+        do {
+            if (durata > 0) { 
+                this.durata = durata;
+                ancora = false;
+            }else {
+                System.out.println(" La durata deve essere maggiore di 0 minuti");
+                System.out.print("Reinserisci la durata desiderata : ");
+                durata = inputNumeri.nextInt();
+            }
+        } while(ancora);
+    }
 
-	public void setDurata(int durata) {
-	    boolean ancora = true;
-	    
-	    do {
-	        if (durata > 0) {
-	            this.durata = durata;
-	            ancora = false;
-	        } else {
-	            System.out.println("--- La durata deve essere maggiore di 0 minuti riprova ---");
-	            durata = inputNumeri.nextInt();
-	        }
-	    } while(ancora);
-	}
-	public int getDurata() {
-		return durata;
-	}
+    public int getDurata() {
+        return durata;
+    }
+    
+    
 
 }
